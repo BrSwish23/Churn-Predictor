@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChurnGuard - AI-Powered Customer Analytics</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body data-color-scheme="dark">
+    <!-- Header -->
+    <header class="header" role="banner">
+        <div class="header-content">
+            <!-- Logo -->
+            <div class="logo">
+                <h1 class="logo-text">ChurnGuard</h1>
+                <span class="logo-badge">AI</span>
+            </div>
+            
+
+            
+            <!-- Header Actions -->
+            <div class="header-actions">
+                <button class="header-btn" aria-label="Notifications">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <span class="notification-badge">3</span>
+                </button>
+                <div class="user-menu">
+                    <button class="user-avatar" aria-label="User Menu">
+                        <span class="avatar-text">JD</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" role="navigation" aria-label="Main navigation">
+            <button class="sidebar-toggle" aria-label="Toggle sidebar" aria-expanded="true">
+                <svg class="toggle-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+            
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <a href="#dashboard" class="nav-link active" data-page="dashboard">
+                            <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <rect x="3" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="14" width="7" height="7"></rect>
+                                <rect x="3" y="14" width="7" height="7"></rect>
+                            </svg>
+                            <span class="nav-text">Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#customers" class="nav-link" data-page="customers">
+                            <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            <span class="nav-text">Customers</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#customer-detail" class="nav-link" data-page="customer-detail">
+                            <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="m22 2-5 10-5-6-5 16"></path>
+                            </svg>
+                            <span class="nav-text">Customer Detail</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#settings" class="nav-link" data-page="settings">
+                            <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path d="M12 1v6m0 6v6m11-7h-6m-6 0H1"></path>
+                            </svg>
+                            <span class="nav-text">Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" role="main">
+            <!-- Dashboard Page -->
+            <div class="page active" id="dashboard-page">
+                <div class="page-header">
+                    <h1 class="page-title">Dashboard</h1>
+                    <p class="page-subtitle">Monitor customer health and churn risk in real-time</p>
+                </div>
+
+                <!-- KPI Cards -->
+                <div class="kpi-grid">
+                    <div class="kpi-card at-risk">
+                        <div class="kpi-header">
+                            <h3 class="kpi-title">At Risk</h3>
+                            <div class="kpi-icon danger">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M12 9v4m0 4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="kpi-value">47</div>
+                        <div class="kpi-change negative">↑ 12%</div>
+                    </div>
+                    
+                    <div class="kpi-card healthy">
+                        <div class="kpi-header">
+                            <h3 class="kpi-title">Healthy</h3>
+                            <div class="kpi-icon success">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="kpi-value">1,237</div>
+                        <div class="kpi-change positive">↑ 3.2%</div>
+                    </div>
+                    
+                    <div class="kpi-card churn-rate">
+                        <div class="kpi-header">
+                            <h3 class="kpi-title">Churn Rate</h3>
+                            <div class="kpi-icon warning">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                                    <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="kpi-value">3.6%</div>
+                        <div class="kpi-change positive">↓ 0.4%</div>
+                    </div>
+                    
+                    <div class="kpi-card revenue">
+                        <div class="kpi-header">
+                            <h3 class="kpi-title">Revenue at Risk</h3>
+                            <div class="kpi-icon info">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="kpi-value">$112.4k</div>
+                        <div class="kpi-change negative">↑ $8.2k</div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Risk Distribution</h3>
+                        </div>
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="riskChart" role="img" aria-label="Risk distribution chart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Customer Trends (30 Days)</h3>
+                        </div>
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="trendChart" role="img" aria-label="Customer trends chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Section -->
+                <div class="dashboard-bottom">
+                    <!-- Recent Alerts -->
+                    <div class="alerts-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Recent Alerts</h3>
+                            <span class="alert-count">3</span>
+                        </div>
+                        <div class="alerts-list">
+                            <div class="alert-item high">
+                                <div class="alert-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <path d="M12 9v4m0 4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                                    </svg>
+                                </div>
+                                <div class="alert-content">
+                                    <div class="alert-title">Acme Corp stopped using key features</div>
+                                    <div class="alert-time">2 hours ago</div>
+                                </div>
+                            </div>
+                            <div class="alert-item medium">
+                                <div class="alert-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="12,6 12,12 16,14"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="alert-content">
+                                    <div class="alert-title">TechStart Inc payment overdue</div>
+                                    <div class="alert-time">1 day ago</div>
+                                </div>
+                            </div>
+                            <div class="alert-item low">
+                                <div class="alert-icon">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                                    </svg>
+                                </div>
+                                <div class="alert-content">
+                                    <div class="alert-title">Global Solutions reduced usage</div>
+                                    <div class="alert-time">3 days ago</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Top Risk Customers -->
+                    <div class="risk-customers-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Top 5 Risk Customers</h3>
+                        </div>
+                        <div class="customers-list">
+                            <div class="customer-item" role="button" tabindex="0" onclick="showCustomerDetail('Acme Corp')">
+                                <div class="customer-avatar">AC</div>
+                                <div class="customer-info">
+                                    <div class="customer-name">Acme Corp</div>
+                                    <div class="customer-mrr">$2,400 MRR</div>
+                                </div>
+                                <div class="risk-score high">94%</div>
+                            </div>
+                            <div class="customer-item" role="button" tabindex="0" onclick="showCustomerDetail('TechStart Inc')">
+                                <div class="customer-avatar">TI</div>
+                                <div class="customer-info">
+                                    <div class="customer-name">TechStart Inc</div>
+                                    <div class="customer-mrr">$1,800 MRR</div>
+                                </div>
+                                <div class="risk-score high">89%</div>
+                            </div>
+                            <div class="customer-item" role="button" tabindex="0" onclick="showCustomerDetail('Innovate Labs')">
+                                <div class="customer-avatar">IL</div>
+                                <div class="customer-info">
+                                    <div class="customer-name">Innovate Labs</div>
+                                    <div class="customer-mrr">$3,200 MRR</div>
+                                </div>
+                                <div class="risk-score medium">76%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customers Page -->
+            <div class="page" id="customers-page">
+                <div class="page-header">
+                    <h1 class="page-title">Customers</h1>
+                    <p class="page-subtitle">Manage and monitor customer health status</p>
+                </div>
+
+                <!-- Filters and Search -->
+                <div class="customers-filters">
+                    <div class="search-wrapper">
+                        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                        <input type="text" class="search-input" placeholder="Search customers..." id="customer-search">
+                    </div>
+                    <select class="filter-select form-control" id="risk-filter">
+                        <option value="all">All Risk Levels</option>
+                        <option value="high">High Risk</option>
+                        <option value="medium">Medium Risk</option>
+                        <option value="low">Low Risk</option>
+                    </select>
+                </div>
+
+                <!-- Customer Table -->
+                <div class="table-card">
+                    <div class="table-wrapper">
+                        <table class="customers-table" role="table">
+                            <thead>
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Risk Score</th>
+                                    <th>Risk Level</th>
+                                    <th>Last Active</th>
+                                    <th>MRR</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customers-table-body">
+                                <!-- Table content populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customer Detail Page -->
+            <div class="page" id="customer-detail-page">
+                <div class="page-header">
+                    <button class="btn btn--secondary back-btn" onclick="showPage('customers')">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="m15 18-6-6 6-6"></path>
+                        </svg>
+                        Back to Customers
+                    </button>
+                    
+                    <!-- AI Command Bar -->
+                    <div class="ai-command-bar customer-detail-ai">
+                        <div class="command-input-wrapper">
+                            <svg class="command-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </svg>
+                            <input 
+                                type="text" 
+                                class="command-input" 
+                                placeholder="Ask AI about this customer..."
+                                aria-label="AI Command Input for Customer"
+                                disabled
+                            >
+                            <kbd class="command-shortcut">⌘K</kbd>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="customer-detail-content">
+                    <div class="customer-header-card">
+                        <div class="customer-profile">
+                            <div class="customer-avatar large" id="detail-avatar">AC</div>
+                            <div class="customer-details">
+                                <h2 class="customer-name" id="detail-name">Acme Corp</h2>
+                                <p class="customer-email" id="detail-email">contact@acme.com</p>
+                                <div class="customer-meta">
+                                    <span class="meta-item">MRR: <strong id="detail-mrr">$2,400</strong></span>
+                                    <span class="meta-item">Last Active: <strong id="detail-last-active">2 days ago</strong></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="risk-indicator">
+                            <div class="risk-score-large high" id="detail-risk-score">94%</div>
+                            <div class="risk-label" id="detail-risk-level">High Risk</div>
+                        </div>
+                    </div>
+
+                    <!-- SHAP Chart and Recommended Actions -->
+                    <div class="detail-grid">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3 class="chart-title">SHAP Feature Importance</h3>
+                            </div>
+                            <div class="chart-container" style="position: relative; height: 300px;">
+                                <canvas id="shapChart" role="img" aria-label="SHAP feature importance chart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="actions-card">
+                            <div class="card-header">
+                                <h3 class="card-title">Recommended Actions</h3>
+                            </div>
+                            <div class="actions-list">
+                                <div class="action-item">
+                                    <div class="action-priority high">High</div>
+                                    <div class="action-text">Schedule immediate check-in call</div>
+                                    <button class="btn btn--sm btn--primary" onclick="executeAction('call')">Execute</button>
+                                </div>
+                                <div class="action-item">
+                                    <div class="action-priority medium">Med</div>
+                                    <div class="action-text">Send feature adoption email</div>
+                                    <button class="btn btn--sm btn--outline" onclick="executeAction('email')">Schedule</button>
+                                </div>
+                                <div class="action-item">
+                                    <div class="action-priority low">Low</div>
+                                    <div class="action-text">Update customer success notes</div>
+                                    <button class="btn btn--sm btn--outline" onclick="executeAction('notes')">Update</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Customer Data Summary -->
+                    <div class="customer-data-summary">
+                        <div class="summary-card usage-metrics">
+                            <div class="summary-header">
+                                <div class="summary-dot blue"></div>
+                                <h4>Usage Metrics</h4>
+                            </div>
+                            <div class="summary-content">
+                                <div class="summary-item">
+                                    <span class="label">Last Login:</span>
+                                    <span class="value" id="detail-last-login">2 days ago</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="label">Features Used:</span>
+                                    <span class="value" id="detail-features-used">8/12</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="label">Session Duration:</span>
+                                    <span class="value" id="detail-session-duration">45 min avg</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="label">Page Views:</span>
+                                    <span class="value negative" id="detail-page-views">23 (down 67%)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="summary-card billing-info">
+                            <div class="summary-header">
+                                <div class="summary-dot green"></div>
+                                <h4>Billing Information</h4>
+                            </div>
+                            <div class="summary-content">
+                                <div class="summary-item">
+                                    <span class="label">Current MRR:</span>
+                                    <span class="value" id="detail-current-mrr">$2,400</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="label">Plan:</span>
+                                    <span class="value" id="detail-plan">Professional</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="label">Next Billing:</span>
+                                    <span class="value" id="detail-next-billing">Dec 15, 2024</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="label">Payment Method:</span>
+                                    <span class="value" id="detail-payment-method">Visa ****1234</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="summary-card support-history">
+                            <div class="summary-header">
+                                <div class="summary-dot orange"></div>
+                                <h4>Support History</h4>
+                            </div>
+                            <div class="summary-content">
+                                <div class="summary-item">
+                                    <span class="label">Open Tickets:</span>
+                                    <span class="value" id="detail-open-tickets">2</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="label">Last Contact:</span>
+                                    <span class="value" id="detail-last-contact">1 week ago</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="summary-card engagement-score">
+                            <div class="summary-header">
+                                <div class="summary-dot purple"></div>
+                                <h4>Engagement Score</h4>
+                            </div>
+                            <div class="summary-content">
+                                <div class="summary-item">
+                                    <span class="label">Email Opens:</span>
+                                    <span class="value negative" id="detail-email-opens">12% (down 45%)</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="label">Feature Adoption:</span>
+                                    <span class="value negative" id="detail-feature-adoption">67% (down 23%)</span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="label">Community Activity:</span>
+                                    <span class="value" id="detail-community-activity">None</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Alerts and Recommended Actions -->
+                    <div class="alerts-actions-section">
+                        <div class="alerts-section">
+                            <div class="alert-card critical">
+                                <div class="alert-icon warning">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                                        <line x1="12" y1="9" x2="12" y2="13"></line>
+                                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                                    </svg>
+                                </div>
+                                <div class="alert-content">
+                                    <div class="alert-title">Critical Issue: Feature Usage Drop</div>
+                                    <div class="alert-subtitle">Customer has stopped using 3 key features in the last 30 days</div>
+                                </div>
+                            </div>
+                            <div class="alert-card warning">
+                                <div class="alert-icon clock">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <polyline points="12,6 12,12 16,14"></polyline>
+                                    </svg>
+                                </div>
+                                <div class="alert-content">
+                                    <div class="alert-title">Warning: Inactivity Period</div>
+                                    <div class="alert-subtitle">No login activity for 5 consecutive days</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="recommended-actions">
+                            <h3>Recommended Actions</h3>
+                            <div class="urgent-indicator">Urgent - Take Action Within 24h</div>
+                            <div class="action-buttons">
+                                <button class="btn btn--action discount" onclick="executeAction('discount')">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <path d="M20 12V8H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h12v4"></path>
+                                        <path d="M4 6v14a2 2 0 0 0 2 2h14v-4"></path>
+                                        <path d="M12 2v20"></path>
+                                        <path d="M2 12h20"></path>
+                                    </svg>
+                                    Send 15% Discount
+                                </button>
+                                <button class="btn btn--action engagement" onclick="executeAction('engagement')">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                        <polyline points="22,6 12,13 2,6"></polyline>
+                                    </svg>
+                                    Engagement Campaign
+                                </button>
+                                <button class="btn btn--action review" onclick="executeAction('review')">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                                        <line x1="4" y1="22" x2="4" y2="15"></line>
+                                    </svg>
+                                    Flag for Review
+                                </button>
+                                <button class="btn btn--action call" onclick="executeAction('call')">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                    </svg>
+                                    Schedule Call
+                                </button>
+                                <button class="btn btn--action onboarding" onclick="executeAction('onboarding')">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                                        <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                                    </svg>
+                                    Re-onboarding Session
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Action Tips and History -->
+                    <div class="action-tips-history">
+                        <div class="action-tips">
+                            <div class="tips-header">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M9 12l2 2 4-4"></path>
+                                    <path d="M21 12c-1 0-2-1-2-2s1-2 2-2 2 1 2 2-1 2-2 2z"></path>
+                                    <path d="M3 12c1 0 2-1 2-2s-1-2-2-2-2 1-2 2 1 2 2 2z"></path>
+                                    <path d="M12 3c0 1-1 2-2 2s-2 1-2 2 1 2 2 2 2 1 2 2 1-1 2-2 2-1 2-2-1-2-2-2-2-1-2-2z"></path>
+                                </svg>
+                                <h3>Action Tips</h3>
+                            </div>
+                            <ul class="tips-list">
+                                <li><strong>Discount:</strong> Most effective for customers with 70-90% risk score</li>
+                                <li><strong>Engagement:</strong> Best for customers showing early warning signs</li>
+                                <li><strong>Call:</strong> Recommended for enterprise customers with high MRR</li>
+                            </ul>
+                        </div>
+
+                        <div class="action-history">
+                            <h3>Action History</h3>
+                            <div class="history-list">
+                                <div class="history-item completed">
+                                    <div class="history-icon">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                            <polyline points="22,6 12,13 2,6"></polyline>
+                                        </svg>
+                                    </div>
+                                    <div class="history-content">
+                                        <div class="history-title">Engagement Email Sent</div>
+                                        <div class="history-description">Sent personalized re-engagement email with feature highlights</div>
+                                        <div class="history-time">2 days ago</div>
+                                    </div>
+                                    <div class="history-status completed">Completed</div>
+                                </div>
+                                <div class="history-item pending">
+                                    <div class="history-icon">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="history-content">
+                                        <div class="history-title">Follow-up Call Scheduled</div>
+                                        <div class="history-description">Call scheduled for tomorrow at 2:00 PM EST</div>
+                                        <div class="history-time">1 day ago</div>
+                                    </div>
+                                    <div class="history-status pending">Pending</div>
+                                </div>
+                                <div class="history-item failed">
+                                    <div class="history-icon">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                            <path d="M20 12V8H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h12v4"></path>
+                                            <path d="M4 6v14a2 2 0 0 0 2 2h14v-4"></path>
+                                            <path d="M12 2v20"></path>
+                                            <path d="M2 12h20"></path>
+                                        </svg>
+                                    </div>
+                                    <div class="history-content">
+                                        <div class="history-title">Discount Email Failed</div>
+                                        <div class="history-description">Email delivery failed - invalid email address</div>
+                                        <div class="history-time">3 days ago</div>
+                                    </div>
+                                    <div class="history-status failed">Failed</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="quick-actions">
+                        <h3>Quick Actions</h3>
+                        <div class="quick-actions-buttons">
+                            <button class="btn btn--quick-action" onclick="executeAction('view-profile')">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                                View Full Profile
+                            </button>
+                            <button class="btn btn--quick-action" onclick="executeAction('export-data')">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7,10 12,15 17,10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                Export Data
+                            </button>
+                            <button class="btn btn--quick-action" onclick="executeAction('share-team')">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                                    <polyline points="16,6 12,2 8,6"></polyline>
+                                    <line x1="12" y1="2" x2="12" y2="15"></line>
+                                </svg>
+                                Share with Team
+                            </button>
+                            <button class="btn btn--quick-action" onclick="executeAction('view-history')">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path>
+                                    <path d="M21 3v5h-5"></path>
+                                    <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path>
+                                    <path d="M3 21v-5h5"></path>
+                                </svg>
+                                View History
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Page -->
+            <div class="page" id="settings-page">
+                <div class="page-header">
+                    <h1 class="page-title">Settings</h1>
+                    <p class="page-subtitle">Configure your churn prediction model</p>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Data Connections</h3>
+                        </div>
+                        <div class="connections-list">
+                            <div class="connection-item">
+                                <div class="connection-info">
+                                    <div class="connection-name">Mixpanel</div>
+                                    <div class="connection-status connected">Connected</div>
+                                </div>
+                                <button class="btn btn--sm btn--outline" onclick="configureConnection('mixpanel')">Configure</button>
+                            </div>
+                            <div class="connection-item">
+                                <div class="connection-info">
+                                    <div class="connection-name">Stripe</div>
+                                    <div class="connection-status connected">Connected</div>
+                                </div>
+                                <button class="btn btn--sm btn--outline" onclick="configureConnection('stripe')">Configure</button>
+                            </div>
+                            <div class="connection-item">
+                                <div class="connection-info">
+                                    <div class="connection-name">Salesforce</div>
+                                    <div class="connection-status disconnected" style="color: var(--color-text-secondary);">Disconnected</div>
+                                </div>
+                                <button class="btn btn--sm btn--primary" onclick="connectService('salesforce')">Connect</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Prediction Settings</h3>
+                        </div>
+                        <div class="settings-form">
+                            <div class="form-group">
+                                <label class="form-label">Prediction Frequency</label>
+                                <select class="form-control" id="prediction-frequency">
+                                    <option value="daily" selected>Daily</option>
+                                    <option value="weekly">Weekly</option>
+                                    <option value="monthly">Monthly</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">High Risk Threshold: <span id="high-risk-value">85%</span></label>
+                                <input type="range" class="slider" min="70" max="95" value="85" id="high-risk-slider">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Medium Risk Threshold: <span id="medium-risk-value">50%</span></label>
+                                <input type="range" class="slider" min="30" max="70" value="50" id="medium-risk-slider">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-actions">
+                    <button class="btn btn--primary" onclick="saveSettings()">Save Settings</button>
+                    <button class="btn btn--outline" onclick="resetSettings()">Reset to Defaults</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
